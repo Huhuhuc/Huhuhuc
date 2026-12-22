@@ -27,6 +27,14 @@
 
 [弓箭集中攻击](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Hunter/Weapons/BowFocusShot.cpp)分别限制伤口和插箭的锁定数，防止插箭占满伤口名额。怪物侧可从[部位破坏](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Combat/Components/MonsterPartComponent.cpp)和[行为树任务](https://github.com/Huhuhuc/MHW/tree/main/Source/MHW/Private/AI)读起。公开版不含完整演示资产。
 
+## 战斗模拟与数值验证
+
+**[余烬回廊](https://github.com/Huhuhuc/rougelike-test)　Godot 4 · GDScript**
+
+同一套构筑既能在房间里手动试玩，也能交给不同策略批量模拟。比较胜率时，我还会一起看战斗耗时、剩余生命和伤害曲线，判断优势来自前期爆发还是持续输出。
+
+[玩法设计](https://github.com/Huhuhuc/rougelike-test/blob/main/design.md) · [模拟器接口](https://github.com/Huhuhuc/rougelike-test/blob/main/api.md)
+
 ## 自动试玩与 AI 工具
 
 | 项目 | 解决的问题 | 项目资料 |
