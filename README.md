@@ -2,7 +2,15 @@
 
 我做 **UE5 游戏客户端开发**，关注战斗输入、动画时序和射击反馈，也用 Python 和 Godot 构建自动试玩工具。
 
-[动作战斗](https://github.com/Huhuhuc/KianaCombatDemo)　 /　 [射击蓝图](https://github.com/Huhuhuc/FPS_Game)　 /　 [AI 自动试玩](https://github.com/Huhuhuc/gamepilot)　 /　 [Agent 工具](https://github.com/Huhuhuc/agentflow)
+[MHW 狩猎战斗](https://github.com/Huhuhuc/MHW)　 /　 [动作战斗](https://github.com/Huhuhuc/KianaCombatDemo)　 /　 [射击蓝图](https://github.com/Huhuhuc/FPS_Game)　 /　 [AI 自动试玩](https://github.com/Huhuhuc/gamepilot)　 /　 [Agent 工具](https://github.com/Huhuhuc/agentflow)
+
+## [MHW](https://github.com/Huhuhuc/MHW)　第三人称狩猎战斗
+
+**UE 5.7 · C++ · GAS · 行为树**　 [Fork 来源](https://github.com/qinyun490/MHW)　公开版提供源码，不含完整演示资产。
+
+- **格挡与命中**　[盾斧组件](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Hunter/Weapons/ChargeBladeWeaponComponent.cpp)区分普通防御和精准防御，[攻击扫掠](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Combat/Components/AttackTraceComponent.cpp)跟随动画检测武器接触。
+- **弓箭锁定**　[集中攻击](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Hunter/Weapons/BowFocusShot.cpp)为伤口和插箭分配独立名额，避免插箭过多时无法选中伤口。
+- **怪物决策与破坏**　[追击任务](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/AI/BTTask_ChanceChase.cpp)按距离分段选择追击概率，[部位组件](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Combat/Components/MonsterPartComponent.cpp)为各部位分别累计破坏值。
 
 ## 为什么只打出四段，五连击测试却通过了？
 
@@ -17,15 +25,11 @@
 
 这些记录来自 PIE 脚本调用，未覆盖实体手柄和鼠标输入。仓库提供源码、设计说明与测试记录，完整运行需要另备美术资源。
 
-## 射击与狩猎
+## 第一人称射击
 
 **[FPS_Game](https://github.com/Huhuhuc/FPS_Game)　UE 5.7 蓝图**
 
 从扣动扳机到命中目标，可以沿着[玩家输入](https://github.com/Huhuhuc/FPS_Game/tree/main/Content/Code/Player)和[武器基类](https://github.com/Huhuhuc/FPS_Game/tree/main/Content/Code/Weapon)看两段逻辑。玩家通过接口请求开火和停火，武器控制连射节奏，再按命中表面选择反馈。[运行说明](https://github.com/Huhuhuc/FPS_Game#readme)
-
-**[MHW](https://github.com/Huhuhuc/MHW)　UE 5.7 C++ · [公开 Fork 来源](https://github.com/qinyun490/MHW)**
-
-[弓箭集中攻击](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Hunter/Weapons/BowFocusShot.cpp)分别限制伤口和插箭的锁定数，防止插箭占满伤口名额。怪物侧可从[部位破坏](https://github.com/Huhuhuc/MHW/blob/main/Source/MHW/Private/Combat/Components/MonsterPartComponent.cpp)和[行为树任务](https://github.com/Huhuhuc/MHW/tree/main/Source/MHW/Private/AI)读起。公开版不含完整演示资产。
 
 ## 战斗模拟与数值验证
 
