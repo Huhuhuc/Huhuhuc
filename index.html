@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胡宸凡 · 游戏策划作品集</title>
+<style>
+  :root{
+    --bg:#f7f4ee; --ink:#1f2421; --muted:#6d6a62; --line:#e2dcd0;
+    --accent:#c2410c; --accent-2:#1d4ed8; --card:#fffdf9; --code:#f0ebe0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px}
+
+  /* header */
+  header{padding:72px 0 36px; border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px; letter-spacing:.28em; color:var(--accent); text-transform:uppercase; margin-bottom:14px}
+  h1{font-size:44px; line-height:1.25; margin:0 0 12px; letter-spacing:-.5px; font-weight:800}
+  .lead{font-size:17px; color:#3a3a35; max-width:760px; margin:0 0 20px}
+  .meta{font-size:13px; color:var(--muted); letter-spacing:.02em}
+  .meta a{color:var(--muted)}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:20; background:rgba(247,244,238,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex; flex-wrap:wrap; gap:6px 18px; padding:10px 24px; font-size:13px}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--accent)}
+
+  h2{font-size:13px; letter-spacing:.22em; color:var(--muted); font-weight:700; margin:64px 0 18px; text-transform:uppercase}
+  h2 .cn{letter-spacing:.08em; font-size:15px; color:var(--ink); margin-right:10px}
+
+  /* stat strip */
+  .stats{display:flex; flex-wrap:wrap; gap:0; margin:26px 0 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card)}
+  .stat{flex:1 1 150px; padding:16px 18px; border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block; font-size:24px; font-weight:800; letter-spacing:-.5px; color:var(--ink)}
+  .stat span{font-size:12px; color:var(--muted)}
+
+  /* cards */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px 18px;
+    display:flex; flex-direction:column; transition:transform .15s ease, box-shadow .15s ease;
+    text-decoration:none; color:inherit;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(60,45,20,.08); text-decoration:none}
+  .tag{font-size:11px; letter-spacing:.08em; color:var(--accent); margin-bottom:8px; font-weight:600}
+  .tag.alt{color:#6d28d9}
+  .card h3{font-size:17.5px; line-height:1.45; margin:0 0 8px; font-weight:700}
+  .card p{font-size:13.5px; color:#565249; line-height:1.75; margin:0; flex:1}
+  .card .more{margin-top:12px; font-size:12px; color:var(--muted); letter-spacing:.06em}
+  .card .more b{color:var(--accent); font-weight:600}
+
+  /* detail list */
+  .work{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:16px; scroll-margin-top:64px}
+  .work .head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 14px; margin-bottom:4px}
+  .work .idx{font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--accent); letter-spacing:.05em; border:1px solid #f3d3c3; background:#fff4ec; border-radius:6px; padding:1px 7px}
+  .work h3{font-size:19px; margin:0; line-height:1.45; font-weight:700}
+  .work .sub{font-size:12.5px; color:var(--muted); margin:2px 0 14px}
+  .work p{font-size:14.5px; line-height:1.9; margin:0 0 10px; color:#33322e}
+  .work p:last-child{margin-bottom:0}
+  .work .link{margin-top:12px; font-size:13px}
+  .work .link a{font-family:ui-monospace,Consolas,monospace; font-size:12px}
+
+  /* notes */
+  .note{border-left:3px solid var(--accent); background:#fdf7ef; padding:14px 18px; border-radius:0 10px 10px 0; font-size:13.5px; color:#4a443b; margin-top:14px}
+
+  footer{margin:72px 0 48px; padding-top:22px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted)}
+  .toTop{float:right}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <div class="kicker">Game Design Portfolio · 2026</div>
+    <h1>胡宸凡 · 游戏策划作品集</h1>
+    <p class="lead">战斗设计 / 系统设计。把规则拆到能计算的成本与收益，再把判断做成可以验收的改动。</p>
+    <div class="meta">
+      胡宸凡　软件工程本科（2028 届）　·　<a href="mailto:3388589218@qq.com">3388589218@qq.com</a>　·　<a href="https://github.com/Huhuhuc">github.com/Huhuhuc</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>16</b><span>可查看作品</span></div>
+      <div class="stat"><b>8</b><span>系统 / 战斗 / 数值拆解</span></div>
+      <div class="stat"><b>4</b><span>可运行原型</span></div>
+      <div class="stat"><b>2,000+</b><span>游戏时长（小时）</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#featured">精选</a>
+    <a href="#design">系统与活动设计</a>
+    <a href="#combat">战斗与关卡分析</a>
+    <a href="#prototype">原型与模拟</a>
+    <a href="#notes">阅读说明</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <h2 id="featured"><span class="cn">精 选</span> Featured</h2>
+  <div class="grid">
+    <a class="card" href="#w08">
+      <div class="tag">系统设计 · 结算反馈</div>
+      <h3>《绝区零》式舆防卫战重试成绩对比</h3>
+      <p>开局领先 1000 分，结算却落后 300 分。用前 60 秒与最终分差定位后段丢分，并定义换队、主动退出时的记录规则。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w09">
+      <div class="tag">玩法数值 · 激励</div>
+      <h3>《三角洲行动》纵横巅峰赛：保二还是争一</h3>
+      <p>接战期望收益的门槛从 66.7% 到 69.2%。两种第四名补偿方案，说明奖金来源如何改变争冠难度与单局货币投放。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w07">
+      <div class="tag">系统交互 · 界面</div>
+      <h3>《Squad》HAB 出生点恢复提示</h3>
+      <p>电台修好后，敌方压制仍可能阻止出生。把“剩余阻断原因”和“恢复等待”分离，并用顺序互换的情境设计验收。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w03">
+      <div class="tag">战斗原型 · UE5</div>
+      <h3>Kiana Combat Demo：闪避追击与连段取消</h3>
+      <p>修复前闪动画倍率导致的收招计时偏差，原地前闪回到待机由 1.87 秒提前至 1.50 秒；重做连段缓存，避免闪避后自动出招。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+  </div>
+
+  <h2 id="design"><span class="cn">系统与活动设计</span> Systems &amp; Proposals</h2>
+  <div class="grid">
+    <a class="card" href="#w04">
+      <div class="tag">原创战斗设计</div>
+      <h3>《守闸人》四人共斗 Boss 战设计</h3>
+      <p>围绕引导落锤、双侧制动爪破坏与救援，设计两阶段战斗；推演普攻缓存与救援冲突的 0.05 秒边界。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w11">
+      <div class="tag">用户研究</div>
+      <h3>玩家反馈收集与验证方案</h3>
+      <p>以新手教程退出为例：按游玩阶段分组、看各步退出率、观察首次试玩者停在哪里，再设计访谈与复查清单。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+  </div>
+
+  <h2 id="combat"><span class="cn">战斗与关卡分析</span> Combat &amp; Level</h2>
+  <div class="grid">
+    <a class="card" href="#w05">
+      <div class="tag">关卡设计</div>
+      <h3>《CS2》Nuke 坡道退守与二次接敌</h3>
+      <p>守方放弃上层视野后，哪些信息还能确认、队友要补看哪些入口。设计只改转角遮挡的灰盒对照。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w06">
+      <div class="tag">动作战斗 · 数值</div>
+      <h3>《怪物猎人》黑龙倒地时的大剑站位</h3>
+      <p>头部肉质 75、胸部 45 的简化模型下，移位耗时低于剩余窗口的 40% 才有伤害优势；胸肉质 70 时余量缩至 6.7%。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w01">
+      <div class="tag">数值工具</div>
+      <h3>《三角洲行动》武器伤害计算器</h3>
+      <p>55 把武器、66 种弹药、51 件防具；逐发计算扣甲、扣血和击杀弹数，Python 复核 121 组算例。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w02">
+      <div class="tag">数值分析</div>
+      <h3>《三角洲行动》MK4 枪管选择与击杀阈值</h3>
+      <p>13 组固定对照：原厂枪管 19 米到 20 米要多等一轮，击杀时间从 100 毫秒增至 227 毫秒。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w10">
+      <div class="tag">经济系统</div>
+      <h3>《塔科夫》与《三角洲行动》搜打撤经济对比</h3>
+      <p>跟踪一次出击的装备与战利品去向，模拟 2000 名虚拟玩家，分析保险返还率对再战的影响。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+  </div>
+
+  <h2 id="prototype"><span class="cn">原型与模拟</span> Prototypes</h2>
+  <div class="grid">
+    <a class="card" href="#w12">
+      <div class="tag">Godot · 数值模拟</div>
+      <h3>《余烬回廊》流派强弱模拟器</h3>
+      <p>同一关卡、相同随机种子下比较暴击、灼烧、召唤与混合四种流派；100 次模拟后追问胜率之外的指标。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w13">
+      <div class="tag">Godot · 玩法原型</div>
+      <h3>60 秒生存射击</h3>
+      <p>四类敌人用移速、生命、碰撞与爆炸伤害区分威胁；倒计时推进刷新频率，用同屏上限控制压力。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+    <a class="card" href="#w14">
+      <div class="tag">Godot · 关卡</div>
+      <h3>《勇者传说》横版动作游戏</h3>
+      <p>用区域触发器安排敌人出场，调整追击速度和攻击前摇，让玩家在抢先出手与跳开避让之间做选择。</p>
+      <div class="more">查看全文 →</div>
+    </a>
+  </div>
+
+  <h2 id="all"><span class="cn">全部作品</span> All Works</h2>
+  <div id="worklist"></div>
+
+  <h2 id="notes"><span class="cn">阅读说明</span> Notes</h2>
+  <div class="note">
+    本页所有作品均为个人研究与设计提案。规则数值来自官方公告、游戏内规则页或公开社区整理，文中已标注版本与边界；未实测的判断已写明为条件推导或待验证。页面由简历链接进入，不收集任何访问信息。
+  </div>
+
+  <footer>
+    胡宸凡 · 游戏策划作品集 · 2026<br>
+    <span class="toTop"><a href="#top">回到顶部 ↑</a></span>
+  </footer>
+</main>
+
+<script id="data" type="application/json">[{"num": 1, "cat": "作品集", "title": "《三角洲行动》武器伤害计算器", "meta": "个人工作    Excel 建模、Python 校验", "body": ["基于烽火地带社区历史数据，整理55把武器、66种弹药和51件防具的参数，制作可交互的 Excel 伤害计算器。使用者选择武器、距离、弹级、命中部位和防具后，表格自动匹配弹名，判断防具是否覆盖该部位，逐发显示扣甲、扣血与剩余生命，并计算击杀弹数和击杀时间。", "重点处理护甲被打穿的那一发，按剩余耐久分摊伤害。另用 Python 逐发模拟，对照 WPS 的121组算例，核对首发伤害、距离倍率、弹数与用时。结果在显示精度内一致，验证范围限于模型计算。"], "short": "用 Excel 搭建武器伤害计算器，覆盖55把武器、66种弹药和51件防具。支持逐发破甲与击杀时间计算，用 Python 交叉核对121组算例。"}, {"num": 2, "cat": "作品集", "title": "《三角洲行动》MK4 枪管选择与击杀阈值", "meta": "个人工作    案例设计、参数核对与情景试算", "body": ["围绕 MK4 的三连发节奏，比较原厂、击剑手和深空镀铬三种配置。设计13组固定对照，并提供逐发回放，可调整距离、生命值、背心耐久和打空的发序。原厂在19米打100血无甲目标时，三发命中胸部共造成102点伤害。到20米只剩91.8点，需要等下一轮，击杀时间由100毫秒增至227毫秒。", "20米全中时，击剑手用时100毫秒，深空镀铬约137.6毫秒。若第二发打空，深空全自动约206.4毫秒完成击杀，反超击剑手的227毫秒。改装属性取自十月社区快照，跨轮时序沿用早期社区资料，尚待实机复核。"], "short": "设计13组对照，比较 MK4 三种配置。原厂从19米到20米需多等一轮，击杀时间增加127毫秒。进一步试算第二发打空后枪管收益如何变化。"}, {"num": 3, "cat": "作品集", "title": "Kiana Combat Demo　闪避追击与连段取消", "meta": "个人工作    战斗设计、C++ 与蓝图实现", "body": ["使用笔试提供的角色模型和动画搭建训练场，设计单敌闪避反击与多敌切换锁定场景。针对连续点击时丢失第五段普攻的问题，按本轮剩余段数缓存续招请求，闪避时清空缓存，防止角色脱离危险后又自动出招。", "通过 UE 脚本复现原地前闪后无法追击的问题，定位到收招计时仍使用原动画片长。将播放倍率纳入计算后，原地前闪回到待机的时间从1.874秒缩短至1.502秒，同样在约1.63秒发出的攻击请求可触发追击。开发与测试使用 AI 辅助，时间来自编辑器脚本采样。"], "short": "用 UE5、C++ 和蓝图制作第三人称战斗原型，处理五段普攻缓存与闪避取消。修正动画倍率和收招计时偏差，脚本复测中原地前闪约1.63秒可接追击。"}, {"num": 4, "cat": "作品集", "title": "《守闸人》四人共斗 Boss 战设计", "meta": "个人工作    Boss 机制、队友行为与验收设计", "body": ["为四人共斗设计一场围绕链锤和双侧制动爪的战斗。被点名的玩家引导落点，其他队员分头破坏制动爪。打坏一侧可延后回链，双侧破坏则让核心暴露四秒。第二阶段错开两侧护板的开启时间，让队伍在提前蓄力、补位和救援之间做选择。", "重点推演队友倒地时已缓存的普攻如何处理。若救援只剩两秒，轻击命中后直接救人来得及，追加一刀会晚0.05秒。据此设计救援取消续招的条件，配套站位图、回链时间轴、队伍界面和灰盒验收用例。数值为设计初值，尚未实现联机战斗。"], "short": "完成四人共斗 Boss 设计案，围绕引导落锤、双侧部位破坏与救援设计两阶段战斗，推演普攻缓存和救援冲突，编写 AI 补位规则与灰盒验收用例。"}, {"num": 5, "cat": "作品集", "title": "《CS2》Nuke 坡道退守与二次接敌", "meta": "个人工作    路线分析、空间示意与灰盒实验设计", "body": ["选取 Nuke 地图从 Ramp 首次交火到 B 点再次接敌的一段路线，分析防守方放弃上层视野后，哪些信息仍可确认、队友需要补看哪些入口。分别推演进攻方紧追与留人控制上层时，退守者如何重新建立射线。", "设计局部灰盒对照，只改变转角遮挡长度，保留首次接敌视野和可行走区域。计划轮换攻守，记录脱离视线耗时、途中受伤和再次接敌机会，同时检查新增遮挡是否让防守方能无风险拖延。已完成实验规格，尚未进行实机对照。"], "short": "拆解 Nuke 坡道失守后至 B 点的退守路线，分析视野损失与队友补位成本。设计遮挡长度对照实验，评估撤离难度和二次接敌机会。"}, {"num": 6, "cat": "作品集", "title": "《怪物猎人世界：冰原》黑龙倒地时的大剑站位", "meta": "个人工作    肉质数据整理、收益推导与录像核对", "body": ["黑龙倒地时，大剑玩家可以原地打胸，也可以跑到头部争取破头。根据 Kiranico 的斩击肉质数据，在输出均匀且其他条件相同的简化模型下，头部肉质75、普通胸部45，移位耗时低于剩余倒地时间的40%时，转头才有物理伤害优势。胸部肉质变为70时，这一余量缩至约6.7%。", "结合公开录像关键帧，进一步把移动、转向、蓄力和怪物起身后的头部位移纳入观察。提出按最后一刀能否命中区分出手过晚、距离不足和朝向偏差。现有结论为条件推导，完整连段收益仍待同条件实测。"], "short": "以黑龙头胸肉质差异估算大剑移位的时间成本，对照公开录像，分析蓄力时机与起身位移为何会改变最后一刀的实际收益。"}, {"num": 7, "cat": "作品集", "title": "《Squad》HAB 出生点恢复提示设计", "meta": "个人工作    状态梳理、界面草图与验收场景", "body": ["队员修好电台后，等待出生的玩家仍可能看到出生点不可用。查阅更新日志、社区规则与公开视频，拆分电台受损、敌人压制和解除阻断后的恢复等待，保留原有选点、取消与自动出生操作，只修改选中 HAB 时的状态说明。", "把“修好后仍受压制”和“清敌后又有人靠近”串成连续验收场景，交换清敌与修复顺序，检查提示是否遗漏仍在生效的原因。计划让玩家逐步判断该继续等待、修电台还是换点，检验提示能否帮助决策。"], "short": "梳理 HAB 受损、压制与恢复等待的状态转换，绘制出生点提示草图。用清敌、修复顺序互换和敌人重返等情境设计连续验收。"}, {"num": 8, "cat": "作品集", "title": "《绝区零》式舆防卫战重试成绩对比", "meta": "个人工作    规则核对、界面原型与记录逻辑", "body": ["针对《绝区零》2.5版式舆防卫战第五防线，设计最近两次完整挑战的成绩对比。示例中，玩家前60秒领先1000分，结算却落后300分。将两次累计成绩按时段拆开，可以看出后段少拿了1300分，玩家据此选择先回看哪段战斗。", "绘制结算页草图，定义主动退出、提前结束、配置变更与跨期时的记录处理。保留原有最高分，避免中途退出覆盖完整记录。已核对公开规则与界面关键帧，示例分数用于原型演示，尚未完成玩家理解测试。"], "short": "为式舆防卫战设计重试成绩对比草图，用前60秒与最终分差帮助定位回看时段，补充提前结束、主动退出和阵容变更时的记录规则。"}, {"num": 9, "cat": "作品集", "title": "《三角洲行动》纵横巅峰赛名次奖励与接战选择", "meta": "个人工作    奖励规则整理、收益计算与方案比较", "body": ["三人队已经能保住第二名，值得冒险争第一吗？按社区整理的奖金表，前三名全队分别获得450万、300万、150万，每人入场支付50万。假设避战可以保二，接战成功夺冠、失败落到第四，队伍至少要有约66.7%的胜算，接战的期望奖金才不低于保二。", "试算两种给第四名返还30万的方案。若从冠军奖金中扣除，争冠门槛反而升至69.2%。若额外发放，门槛降到64.3%，每局需多投放30万。由此区分第四名减损与鼓励争冠两项目标。上述概率为假设情境下的盈亏平衡点。"], "short": "从已能保二的队伍视角推算争冠收益。比较两种第四名补偿方案，说明奖金来源如何影响接战门槛与单局货币投放。"}, {"num": 10, "cat": "作品集", "title": "《逃离塔科夫》与《三角洲行动》搜打撤经济对比", "meta": "个人工作    资产流转分析、模拟与体验改进设计", "body": ["沿着一次出击追踪装备和战利品的去向，比较两款游戏在撤离失败、保险寻回、市场交易及赛季进度上的规则。重点分析连续撤离失败后，玩家还有多少资产能投入下一局，以及保险何时能减轻重新配装的压力。", "用蒙特卡洛方法模拟2000名虚拟玩家各出击60局，将撤离率分布设在35%至55%之间，调整保险返还率，比较不同组的资产变化。围绕再次出击设计战前风险摘要、保险寻回说明和新手保护方案。模拟用于观察参数影响，未使用真实玩家留存数据。"], "short": "对比两款搜打撤游戏的装备损失和保险回收规则，模拟2000名虚拟玩家各出击60局，分析撤离率与保险返还对再次配装的影响。"}, {"num": 11, "cat": "作品集", "title": "玩家反馈收集与验证方案", "meta": "个人工作    玩家分组、访谈设计与行为数据核对", "body": ["以新手教程中途退出为例，设计从发现问题到复查改动的调研流程。先按游玩阶段和实际行为划分玩家，逐步查看教程各环节的退出比例，再观察首次试玩者停在哪里、试过哪些操作，访谈时请玩家描述当时以为下一步该做什么。", "将社区讨论中的高频意见整理成待核对的问题，用问卷了解影响范围，再回到行为记录查看相同现象是否集中在特定人群。整理反馈记录清单，明确修改后需要复查的步骤和指标。当前交付为调研方案与示例，尚未组织玩家测试。"], "short": "以新手教程退出为例，设计玩家分组、试玩观察和访谈流程，将社区意见与各步骤退出率相互核对，整理改动后的验证清单。"}, {"num": 12, "cat": "简历项目", "title": "《余烬回廊》流派强弱模拟器", "meta": "个人工作    技能与道具配置、批量模拟、回放记录", "body": ["为比较暴击、灼烧、召唤和混合流派，把技能、道具与敌人参数做成可修改配置。在相同关卡与随机种子下运行回合制战斗，保存每次奖励选择、技能释放和伤害来源，便于回看失败局，查找流派在哪一轮开始落后。", "一组100次模拟中，灼烧流通关率为90%，其余流派均为100%。这组关卡很难靠通关率继续区分强弱，因此下一轮计划补记通关回合数与剩余生命，区分速通和勉强过关的情况。"], "short": "使用 Godot 制作流派模拟器，固定关卡和随机种子比较四类流派，记录奖励与伤害来源。依据100次模拟结果，提出增加通关回合数和剩余生命指标。"}, {"num": 13, "cat": "简历项目", "title": "60 秒生存射击", "meta": "个人工作    敌人设计、刷新节奏与战斗逻辑实现", "body": ["独立设计四类敌人，通过移动速度、生命值、碰撞范围和爆炸伤害区分威胁。玩家需要在60秒内持续走位和射击，优先处理逼近的敌人，也可以利用连锁爆炸清理聚集的敌群。", "将敌人刷新间隔与剩余时间关联，越接近结束，补入敌人的速度越快。给同屏敌人数设置上限，限制玩家清怪速度落后时的堆积量。实现受击后的短暂无敌、连锁爆炸判定和胜负结算。"], "short": "用 Godot 制作60秒生存射击游戏，设计四类敌人，按倒计时调节刷新间隔，完成同屏数量限制、受击无敌、连锁爆炸和结算。"}, {"num": 14, "cat": "简历项目", "title": "《勇者传说》横版动作游戏", "meta": "个人工作    角色操作、敌人行为与关卡编排", "body": ["使用 Godot 实现角色移动、跳跃和攻击，制作三段横版关卡。通过触发器控制敌人的出场时机，让玩家进入不同区域时遇到新的接敌距离和攻击时机。", "围绕玩家看见敌人后能否先手命中来调整追击速度与攻击前摇。把出场位置、敌人接近所需时间和玩家可用的跳跃空间放在一起考虑，让玩家根据距离决定先出手，或跳开后重新寻找攻击机会。"], "short": "用 Godot 完成横版移动、跳跃和攻击，制作三段关卡。结合触发位置、追击速度和攻击前摇，调整玩家抢先出手与跳跃避让的时机。"}, {"num": 15, "cat": "备选稿 · 与 04 二选一", "title": "《守闸人·断潮》移动狩猎战设计", "meta": "个人工作    盾锤操作、部位破坏与队友协作设计", "body": ["为一名玩家与三名 AI 队友设计移动狩猎战。四足闸兽冲撞时，玩家使用盾锤精确防御并储力，趁它经过身侧时反击制动爪。玩家站在哪一边接招，会影响防御成功后能否够到目标部位。", "将反击、两侧制动爪破坏与队伍合击串成一轮战斗，安排 AI 队友配合另一侧的攻击。计划先用 UE5.7 灰盒验证冲撞路径、精防时机和反击距离，再判断双爪破坏能否稳定衔接合击。当前为设计稿。"], "short": "设计一人携三名 AI 的狩猎战，围绕四足闸兽冲撞、盾锤精防和双爪破坏安排合击机会，拟用 UE5.7 灰盒验证反击距离。"}, {"num": 16, "cat": "备选稿", "title": "FPS_Game 第一人称枪械手感训练场", "meta": "个人工作    射击判定、动作打断与复测设计", "body": ["以 VIRTUS 资源为基础规划第一人称训练场，重点处理贴墙射击时准星看得到目标、枪口却被掩体挡住的情况。设计两次射线检测，先由镜头取得瞄准点，再从枪口向该点检查实际碰撞，按枪口路径确定弹着位置。", "设计用 ShotId 关联单次射击的判定、弹着与镜头反馈，补充换弹中断时的弹药处理规则。计划用固定站位录屏检查贴墙射击、连续开火和换弹打断。当前交付为纯蓝图实现方案，尚无实机测试结果。"], "short": "规划 UE5.7 第一人称训练场，设计镜头与枪口双射线处理近墙遮挡，用 ShotId 关联弹着和镜头反馈，制定换弹打断复测步骤。"}]</script>
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('data').textContent);
+  // map work items to the card anchors used above
+  var order = [8,9,7,3,4,11,5,6,1,2,10,12,13,14,15,16];
+  var byNum = {};
+  data.forEach(function(it){ byNum[it.num] = it; });
+
+  function esc(s){
+    return (s||'').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+  }
+  function linkify(s){
+    s = esc(s);
+    return s.replace(/(https?:\/\/[^\s<]+)/g, function(u){
+      if(/[.,;:)]$/.test(u)){ var t=u.slice(-1); u=u.slice(0,-1); return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'+t; }
+      return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>';
+    });
+  }
+
+  var wrap = document.getElementById('worklist');
+  order.forEach(function(n){
+    var it = byNum[n]; if(!it) return;
+    var div = document.createElement('article');
+    div.className = 'work';
+    div.id = 'w' + String(n).padStart(2,'0');
+    var sub = (it.meta || '').replace(/\s{2,}/g, '　·　');
+    var html = '<div class="head"><span class="idx">' + String(n).padStart(2,'0') + '</span><h3>' + esc(it.title) + '</h3></div>';
+    if(sub) html += '<div class="sub">' + esc(sub) + '</div>';
+    it.body.forEach(function(b){ html += '<p>' + linkify(b) + '</p>'; });
+    div.innerHTML = html;
+    wrap.appendChild(div);
+  });
+
+  // smooth reveal for detail cards
+  Array.prototype.forEach.call(wrap.children, function(el){
+    el.style.scrollMarginTop = '70px';
+  });
+})();
+</script>
+</body>
+</html>
